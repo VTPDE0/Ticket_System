@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+    <h2>Neue Anforderung erstellen</h2>
+
+    <h:form id="createRequirementForm">
+      <h:messages globalOnly="false" layout="list" styleClass="messages"/>
+
+      <h:panelGrid columns="2" cellpadding="5">
+        <h:outputLabel for="title" value="Titel *"/>
+        <h:inputText id="title"
+                     value="#{requirementBean.newRequirement.title}"
+                     required="true" size="60"/>
+
+        <h:outputLabel for="description" value="Beschreibung"/>
+        <h:inputTextarea id="description"
+                         value="#{requirementBean.newRequirement.description}"
+                         cols="60" rows="5"/>
+
+        <h:outputLabel for="priority" value="Prioritaet"/>
+        <h:selectOneMenu id="priority"
+                         value="#{requirementBean.newRequirement.priority}">
+          <f:selectItems value="#{requirementBean.availablePriorities}"/>
+        </h:selectOneMenu>
+
+        <h:outputLabel for="status" value="Status"/>
+        <h:selectOneMenu id="status"
+                         value="#{requirementBean.newRequirement.status}">
+          <f:selectItems value="#{requirementBean.availableStatuses}"/>
+        </h:selectOneMenu>
+      </h:panelGrid>
+
+      <br/>
+      <h:commandButton value="Anforderung erstellen"
+                       action="#{requirementBean.saveRequirement}"/>
+      &#160;
+      <h:link value="Abbrechen" outcome="/requirements"/>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

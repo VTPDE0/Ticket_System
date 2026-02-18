@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+    <h2>Willkommen zum Ticket-System</h2>
+    <p>Dieses System dient der Organisation manueller Anwendertests.</p>
+
+    <h:panelGroup rendered="#{not userLoginBean.loggedIn}">
+      <p>Bitte melden Sie sich an oder registrieren Sie sich:</p>
+      <h:link value="Zum Login" outcome="/login"/>
+      &#160;
+      <h:link value="Registrieren" outcome="/register"/>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{userLoginBean.loggedIn}">
+      <h3>Schnellzugriff</h3>
+      <ul>
+        <li><h:link value="Anforderungen anzeigen" outcome="/requirements"/></li>
+        <li><h:link value="Testlaeufe anzeigen" outcome="/testruns"/></li>
+        <li><h:link value="Dashboard" outcome="/dashboard"/></li>
+      </ul>
+    </h:panelGroup>
+  </ui:define>
+</ui:composition>
+</html>

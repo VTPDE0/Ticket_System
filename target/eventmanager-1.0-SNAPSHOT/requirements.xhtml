@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+    <h2>Anforderungen</h2>
+
+    <h:panelGroup rendered="#{userLoginBean.loggedInUser.canCreateRequirements()}">
+      <h:link value="Neue Anforderung erstellen" outcome="/manage/create-requirement" styleClass="button"/>
+      <br/><br/>
+    </h:panelGroup>
+
+    <h:dataTable value="#{requirementBean.allRequirements}" var="req"
+                 border="1" cellpadding="5" styleClass="data-table">
+      <h:column>
+        <f:facet name="header">Details</f:facet>
+        <h:link value="Oeffnen" outcome="/requirement-details">
+          <f:param name="requirementId" value="#{req.id}"/>
+        </h:link>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Titel</f:facet>
+        #{req.title}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Prioritaet</f:facet>
+        #{req.priority}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Status</f:facet>
+        #{req.status}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Autor</f:facet>
+        #{req.author.fullName}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Erstellt am</f:facet>
+        <h:outputText value="#{req.createdAt}">
+          <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+        </h:outputText>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Testfaelle</f:facet>
+        #{req.testCases.size()}
+      </h:column>
+    </h:dataTable>
+
+  </ui:define>
+</ui:composition>
+</html>

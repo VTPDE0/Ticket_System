@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+    <h2>Neuen Testlauf erstellen</h2>
+
+    <h:form id="createTestRunForm">
+      <h:messages globalOnly="false" layout="list" styleClass="messages"/>
+
+      <h:panelGrid columns="2" cellpadding="5">
+        <h:outputLabel for="name" value="Name *"/>
+        <h:inputText id="name"
+                     value="#{testRunBean.newTestRun.name}"
+                     required="true" size="60"/>
+
+        <h:outputLabel for="description" value="Beschreibung"/>
+        <h:inputTextarea id="description"
+                         value="#{testRunBean.newTestRun.description}"
+                         cols="60" rows="3"/>
+
+        <h:outputLabel for="tester" value="Tester zuweisen *"/>
+        <h:selectOneMenu id="tester"
+                         value="#{testRunBean.newTestRun.assignedTesterId}"
+                         required="true">
+          <f:selectItem itemLabel="-- Tester waehlen --" noSelectionOption="true"/>
+          <f:selectItems value="#{testRunBean.allTesters}"
+                         var="t"
+                         itemLabel="#{t.fullName} (#{t.username})"
+                         itemValue="#{t.id}"/>
+        </h:selectOneMenu>
+      </h:panelGrid>
+
+      <h3>Testfaelle auswaehlen *</h3>
+      <h:selectManyCheckbox value="#{testRunBean.selectedTestCaseIds}"
+                            layout="pageDirection">
+        <f:selectItems value="#{testRunBean.allTestCases}"
+                       var="tc"
+                       itemLabel="#{tc.title} (Anforderung: #{tc.requirement.title})"
+                       itemValue="#{tc.id}"/>
+      </h:selectManyCheckbox>
+
+      <br/>
+      <h:commandButton value="Testlauf erstellen"
+                       action="#{testRunBean.createTestRun}"/>
+      &#160;
+      <h:link value="Abbrechen" outcome="/testruns"/>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

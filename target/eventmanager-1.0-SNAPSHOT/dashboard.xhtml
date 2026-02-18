@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+    <h2>Dashboard</h2>
+
+    <h3>Uebersicht Testlaeufe</h3>
+    <h:panelGrid columns="2" cellpadding="5" border="1" styleClass="data-table">
+      <h:outputText value="Gesamt:"/>
+      <h:outputText value="#{dashboardBean.totalTestRuns}"/>
+
+      <h:outputText value="Geplant:"/>
+      <h:outputText value="#{dashboardBean.plannedCount}"/>
+
+      <h:outputText value="In Bearbeitung:"/>
+      <h:outputText value="#{dashboardBean.inProgressCount}"/>
+
+      <h:outputText value="Abgeschlossen:"/>
+      <h:outputText value="#{dashboardBean.completedCount}"/>
+    </h:panelGrid>
+
+    <h3>Alle Testlaeufe</h3>
+    <h:dataTable value="#{dashboardBean.allTestRuns}" var="tr"
+                 border="1" cellpadding="5" styleClass="data-table"
+                 rendered="#{not empty dashboardBean.allTestRuns}">
+      <h:column>
+        <f:facet name="header">Testlauf</f:facet>
+        <h:link value="#{tr.name}" outcome="/testrun-details">
+          <f:param name="testRunId" value="#{tr.id}"/>
+        </h:link>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Status</f:facet>
+        #{tr.status}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Tester</f:facet>
+        #{tr.assignedTester.fullName}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Fortschritt</f:facet>
+        #{tr.executedCount} / #{tr.totalCount}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Bestanden</f:facet>
+        #{tr.passedCount}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Fehlgeschlagen</f:facet>
+        #{tr.failedCount}
+      </h:column>
+    </h:dataTable>
+
+    <h3>Meine zugewiesenen Testfaelle</h3>
+    <h:dataTable value="#{dashboardBean.myTestCases}" var="trtc"
+                 border="1" cellpadding="5" styleClass="data-table"
+                 rendered="#{not empty dashboardBean.myTestCases}">
+      <h:column>
+        <f:facet name="header">Testlauf</f:facet>
+        <h:link value="#{trtc.testRun.name}" outcome="/testrun-details">
+          <f:param name="testRunId" value="#{trtc.testRun.id}"/>
+        </h:link>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Testfall</f:facet>
+        #{trtc.testCase.title}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Ergebnis</f:facet>
+        #{trtc.result}
+      </h:column>
+    </h:dataTable>
+    <h:outputText value="Keine zugewiesenen Testfaelle."
+                  rendered="#{empty dashboardBean.myTestCases}"/>
+
+  </ui:define>
+</ui:composition>
+</html>

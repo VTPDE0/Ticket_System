@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:c="jakarta.tags.core">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+
+    <f:metadata>
+      <f:viewParam name="testRunId" value="#{testRunDetailBean.testRunId}"/>
+      <f:viewAction action="#{testRunDetailBean.loadTestRun}" onPostback="false"/>
+    </f:metadata>
+
+    <h:panelGroup rendered="#{testRunDetailBean.testRun != null}">
+      <h2>Testlauf: #{testRunDetailBean.testRun.name}</h2>
+
+      <h:panelGrid columns="2" cellpadding="5">
+        <h:outputText value="Beschreibung:"/>
+        <h:outputText value="#{testRunDetailBean.testRun.description}"/>
+
+        <h:outputText value="Status:"/>
+        <h:outputText value="#{testRunDetailBean.testRun.status}"/>
+
+        <h:outputText value="Zugewiesener Tester:"/>
+        <h:outputText value="#{testRunDetailBean.testRun.assignedTester.fullName}"/>
+
+        <h:outputText value="Erstellt von:"/>
+        <h:outputText value="#{testRunDetailBean.testRun.createdBy.fullName}"/>
+
+        <h:outputText value="Fortschritt:"/>
+        <h:outputText value="#{testRunDetailBean.testRun.executedCount} / #{testRunDetailBean.testRun.totalCount} ausgefuehrt (#{testRunDetailBean.testRun.passedCount} bestanden, #{testRunDetailBean.testRun.failedCount} fehlgeschlagen)"/>
+      </h:panelGrid>
+
+      <h3>Testfaelle in diesem Lauf</h3>
+
+      <h:form id="resultForm">
+        <h:messages globalOnly="false" layout="list" styleClass="messages"/>
+
+        <table border="1" cellpadding="5" class="data-table">
+          <tr>
+            <th>Testfall</th>
+            <th>Beschreibung</th>
+            <th>Erwartetes Ergebnis</th>
+            <th>Ergebnis</th>
+            <th>Kommentar</th>
+          </tr>
+          <c:forEach items="#{testRunDetailBean.testRunTestCases}" var="trtc" varStatus="loop">
+            <tr>
+              <td>#{trtc.testCase.title}</td>
+              <td>#{trtc.testCase.description}</td>
+              <td>#{trtc.testCase.expectedResult}</td>
+              <td>
+                <h:selectOneMenu value="#{testRunDetailBean.results[loop.index]}"
+                                 disabled="#{not testRunDetailBean.canSetResults()}">
+                  <f:selectItems value="#{testRunDetailBean.availableResults}"/>
+                </h:selectOneMenu>
+              </td>
+              <td>
+                <h:inputTextarea value="#{testRunDetailBean.comments[loop.index]}" cols="30" rows="2"
+                                 disabled="#{not testRunDetailBean.canSetResults()}"/>
+              </td>
+            </tr>
+          </c:forEach>
+        </table>
+
+        <br/>
+        <h:commandButton value="Alle Ergebnisse speichern"
+                         action="#{testRunDetailBean.saveAllResults}"
+                         rendered="#{testRunDetailBean.canSetResults()}"
+                         styleClass="button"/>
+      </h:form>
+
+      <br/>
+      <h:link value="Zurueck zu Testlaeufe" outcome="/testruns"/>
+    </h:panelGroup>
+
+  </ui:define>
+</ui:composition>
+</html>

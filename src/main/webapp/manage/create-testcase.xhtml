@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+
+    <f:metadata>
+      <f:viewParam name="requirementId" value="#{testCaseBean.requirementId}"/>
+      <f:viewAction action="#{testCaseBean.loadRequirement}"/>
+    </f:metadata>
+
+    <h2>Neuen Testfall erstellen</h2>
+    <p>Anforderung: <strong>#{testCaseBean.requirement.title}</strong></p>
+
+    <h:form id="createTestCaseForm">
+      <h:messages globalOnly="false" layout="list" styleClass="messages"/>
+
+      <h:panelGrid columns="2" cellpadding="5">
+        <h:outputLabel for="title" value="Titel *"/>
+        <h:inputText id="title"
+                     value="#{testCaseBean.newTestCase.title}"
+                     required="true" size="60"/>
+
+        <h:outputLabel for="description" value="Beschreibung"/>
+        <h:inputTextarea id="description"
+                         value="#{testCaseBean.newTestCase.description}"
+                         cols="60" rows="4"/>
+
+        <h:outputLabel for="expectedResult" value="Erwartetes Ergebnis"/>
+        <h:inputTextarea id="expectedResult"
+                         value="#{testCaseBean.newTestCase.expectedResult}"
+                         cols="60" rows="4"/>
+      </h:panelGrid>
+
+      <br/>
+      <h:commandButton value="Testfall erstellen"
+                       action="#{testCaseBean.createTestCase}"/>
+      &#160;
+      <h:link value="Abbrechen" outcome="/requirement-details">
+        <f:param name="requirementId" value="#{testCaseBean.requirementId}"/>
+      </h:link>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

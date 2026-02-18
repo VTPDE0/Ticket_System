@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+    <h2>Testlaeufe</h2>
+
+    <h:panelGroup rendered="#{userLoginBean.loggedInUser.canManageTests()}">
+      <h:link value="Neuen Testlauf erstellen" outcome="/manage/create-testrun" styleClass="button"/>
+      <br/><br/>
+    </h:panelGroup>
+
+    <h:dataTable value="#{testRunBean.allTestRuns}" var="tr"
+                 border="1" cellpadding="5" styleClass="data-table">
+      <h:column>
+        <f:facet name="header">Details</f:facet>
+        <h:link value="Oeffnen" outcome="/testrun-details">
+          <f:param name="testRunId" value="#{tr.id}"/>
+        </h:link>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Name</f:facet>
+        #{tr.name}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Status</f:facet>
+        #{tr.status}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Zugewiesener Tester</f:facet>
+        #{tr.assignedTester.fullName}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Erstellt von</f:facet>
+        #{tr.createdBy.fullName}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Fortschritt</f:facet>
+        #{tr.executedCount} / #{tr.totalCount}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Erstellt am</f:facet>
+        <h:outputText value="#{tr.createdAt}">
+          <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+        </h:outputText>
+      </h:column>
+    </h:dataTable>
+
+  </ui:define>
+</ui:composition>
+</html>

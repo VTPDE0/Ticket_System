@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+  <ui:define name="content">
+
+    <f:metadata>
+      <f:viewParam name="requirementId" value="#{requirementDetailBean.requirementId}"/>
+      <f:viewAction action="#{requirementDetailBean.loadRequirement}"/>
+    </f:metadata>
+
+    <h:panelGroup rendered="#{requirementDetailBean.selectedRequirement != null}">
+      <h2>Anforderung: #{requirementDetailBean.selectedRequirement.title}</h2>
+
+      <h:panelGrid columns="2" cellpadding="5">
+        <h:outputText value="Beschreibung:"/>
+        <h:outputText value="#{requirementDetailBean.selectedRequirement.description}"/>
+
+        <h:outputText value="Prioritaet:"/>
+        <h:outputText value="#{requirementDetailBean.selectedRequirement.priority}"/>
+
+        <h:outputText value="Status:"/>
+        <h:outputText value="#{requirementDetailBean.selectedRequirement.status}"/>
+
+        <h:outputText value="Autor:"/>
+        <h:outputText value="#{requirementDetailBean.selectedRequirement.author.fullName}"/>
+
+        <h:outputText value="Erstellt am:"/>
+        <h:outputText value="#{requirementDetailBean.selectedRequirement.createdAt}">
+          <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+        </h:outputText>
+      </h:panelGrid>
+
+      <h3>Testfaelle (#{requirementDetailBean.selectedRequirement.testCases.size()})</h3>
+
+      <h:panelGroup rendered="#{requirementDetailBean.canManageTestCases()}">
+        <h:link value="Neuen Testfall erstellen" outcome="/manage/create-testcase">
+          <f:param name="requirementId" value="#{requirementDetailBean.requirementId}"/>
+        </h:link>
+        <br/><br/>
+      </h:panelGroup>
+
+      <h:dataTable value="#{requirementDetailBean.selectedRequirement.testCases}" var="tc"
+                   border="1" cellpadding="5" styleClass="data-table"
+                   rendered="#{not empty requirementDetailBean.selectedRequirement.testCases}">
+        <h:column>
+          <f:facet name="header">Titel</f:facet>
+          #{tc.title}
+        </h:column>
+        <h:column>
+          <f:facet name="header">Beschreibung</f:facet>
+          #{tc.description}
+        </h:column>
+        <h:column>
+          <f:facet name="header">Erwartetes Ergebnis</f:facet>
+          #{tc.expectedResult}
+        </h:column>
+        <h:column>
+          <f:facet name="header">Erstellt von</f:facet>
+          #{tc.author.fullName}
+        </h:column>
+      </h:dataTable>
+
+      <h:outputText value="Keine Testfaelle vorhanden."
+                    rendered="#{empty requirementDetailBean.selectedRequirement.testCases}"/>
+
+      <br/><br/>
+      <h:link value="Zurueck zur Uebersicht" outcome="/requirements"/>
+    </h:panelGroup>
+
+  </ui:define>
+</ui:composition>
+</html>
